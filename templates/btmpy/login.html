@@ -1,0 +1,25 @@
+{% extends "btmpy/base.html" %}
+
+{% block content %}
+    <div class="container">
+        <div class="jumbotron">
+            <div class="card card-body">
+                <form action="{% url 'login' %}" method="POST">
+                    <br>
+                    {% csrf_token %}
+                    <h1 style="text-align: center;">Login Form</h1>
+                    <br>
+                    <label form="username">username:</label>
+                    <input type="text" name="username" placeholder="Enter your username" required>
+                    <br><br>
+                    <label form="password">password:</label>
+                    <input type="text" name="password" placeholder="Enter your password" required>
+                    <br><br>
+                    <h6 style="text-align: center;"><a href="{% url 'forget' %}">Forgot Password</a></h6>
+                    <br><br>
+                    <input type="submit" class="btn btn-success" value="LOGIN">
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

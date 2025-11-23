@@ -1,0 +1,17 @@
+{% extends "btmpy/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <h2>Reset password here</h2>
+        <div class="card card-body">
+            <form action="{% url 'forget' %}" method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

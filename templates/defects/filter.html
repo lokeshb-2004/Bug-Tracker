@@ -1,0 +1,53 @@
+{% extends 'defects/lokesh.html' %}
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <h1>Filter Defect Details</h1>
+
+        <form method="get">
+            <label for="assigned_to">Assigned To:</label>
+            <input type="text" name="assigned_to" id="assigned_to" 
+                   value="{{ assigned_to_query }}" placeholder="Enter developer name">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <hr>
+    
+        <table class="table table-striped">
+            <tr>
+                <th>Defect ID</th>
+                <th>Defect Name</th>
+                <th>Assigned By</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Priority</th>
+            </tr>
+            {% for defect in data %}
+                {% if defect.defect_status == 'completed' %}
+                    <tr style="background-color: rgb(127, 146, 255);">
+                        <td>{{ defect.defect_id }}</td>
+                        <td>{{ defect.defect_name }}</td>
+                        <td>{{ defect.assigned_by }}</td>
+                        <td>{{ defect.assigned_to }}</td>
+                        <td>{{ defect.defect_status }}</td>
+                        <td>{{ defect.priority }}</td>
+                    </tr>
+                {% elif  defect.defect_status == 'in process' and  defect.defect_status == 'not'%}
+                    <tr>
+                        <td>{{ defect.defect_id }}</td>
+                        <td>{{ defect.defect_name }}</td>
+                        <td>{{ defect.assigned_by }}</td>
+                        <td>{{ defect.assigned_to }}</td>
+                        <td>{{ defect.defect_status }}</td>
+                        <td>{{ defect.priority }}</td>
+                    </tr>
+                {% endif %}
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No matching defects found</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

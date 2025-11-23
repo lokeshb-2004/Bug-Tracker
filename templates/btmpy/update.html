@@ -1,0 +1,20 @@
+{% extends "btmpy/base.html" %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<h1 style="text-align: center;">Update Information</h1>
+<div class="container">
+    <div class="jumbotron">
+        <h1>update details</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {{ form1.as_p }}
+            <input type="submit" class="btn btn-success" value="Update">
+        </form>
+    </div>
+</div>
+
+{% endblock %}

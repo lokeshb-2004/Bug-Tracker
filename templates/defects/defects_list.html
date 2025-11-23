@@ -1,0 +1,70 @@
+{% extends 'defects/lokesh.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+    {% csrf_token %}
+    <div class="container">
+        <div class="jumbotron">
+            <h1 style="text-align: center;">defect details</h1>                                                                                                          
+            <h5 style="text-align: right;">Total Defects:{{ defects|length }}</h5>
+            <table border="" class="table table-striped">
+
+                <tr>
+                    <th>Defect ID</th>
+                    <th>Defect Name</th>
+                    <th>assgin by</th>
+                    <th>assgin to</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>priority</th>
+                    <th>date</th>
+                    <th>edit</th>
+                </tr>
+                <a href="{% url 'filter' %}" class="btn btn-primary">Filter</a>
+                <br>
+                {% for defect in defects %}
+                <tr>
+                    <td>{{ defect.defect_id }}</td>
+                    <td>{{ defect.defect_name }}</td>
+                    <td>{{ defect.assigned_by }}</td>
+                    <td>{{ defect.assigned_to }}</td>
+                    <td><a href="{% url 'text' defect.id %}">more informations</a></td>
+                    <td>{{ defect.defect_status }}</td> 
+                    <td>
+                            {% if defect.priority == 'high' %}
+                                <i class="bi bi-bell-fill"></i>
+                            {% elif defect.priority == 'medium' %}
+                                <i class="bi bi-brightness-alt-low-fill"></i>
+                            {% elif defect.priority == 'low' %}
+                                <i class="bi bi-slash-circle"></i>
+                            {% endif%}
+                    </td>
+                    <td>{{defect.assgin_date}}</td>
+                    <td><a href="{% url 'edit' id=defect.id %}">{{defect.edit}}</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item">
+                    <a class="page-link" href="?page=1"><<</a>
+                    </li>
+                    {% if defects.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{defects.previous_page_number}}">{{defects.previous_page_number}}</a></li>
+                    {% endif%}
+                    <li class="page-item"><a class="page-link" href="?page={{defects.number}}">{{defects.number}}</a></li>
+                    {% if defects.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{defects.next_page_number}}">{{defects.next_page_number}}</a></li>
+                    {% endif %}
+                    <li class="page-item">
+                    <a class="page-link" href="?page={{ defects.paginator.page_num }}">>></a>
+                    </li>
+                </ul>
+            </nav>
+            {% if show_button %}
+                <a href="{% url 'adddetails' %}" class="btn btn-primary">ADD</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

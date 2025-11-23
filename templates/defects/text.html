@@ -1,0 +1,27 @@
+{% extends 'defects/lokesh.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+    {% csrf_token %}
+    <div class="container">
+        <div class="jumbotron">
+            <h1 style="text-align: center;">defect Description</h1>
+             {{ defects.defect_name }}
+             {{ defects.description}}
+             <br>
+             {{defects.priority}}
+             <br>
+            {% for image in defects1 %}
+                {% if image.defect_img %} 
+                    <img src="{{ image.defect_img.url }}" alt="Defect Image" height="250px" width="250px">
+                {% else %}
+                    <p>No image available.</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% if show_button %}
+        <a href="#" class="btn btn-primary">ADD</a>
+    {% endif %}
+{% endblock %}
